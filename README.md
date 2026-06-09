@@ -1,56 +1,104 @@
-# Welcome to your Expo app 👋
+# 🧠 Emoji Pair Finder
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A polished React Native Expo memory card game with levels, difficulties, and animated card flips.
 
-## Get started
+---
 
-1. Install dependencies
+## 📁 Project Structure
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+EmojiPairFinder/
+├── App.js
+└── src/
+    ├── screens/
+    │   ├── WelcomeScreen.js      ← Intro + "Get Started"
+    │   ├── HomeScreen.js         ← Difficulty selection + stats
+    │   ├── LevelsScreen.js       ← Level unlock grid
+    │   ├── GameScreen.js         ← Core gameplay
+    │   ├── ResultScreen.js       ← Win/loss + score
+    │   └── SettingsScreen.js     ← Toggles + stats + reset
+    ├── components/
+    │   ├── Card.js               ← Animated flip card
+    │   ├── Timer.js              ← Countdown timer circle
+    │   ├── GradientButton.js     ← Reusable button
+    │   ├── StarRating.js         ← Animated 1–3 stars
+    │   └── Confetti.js           ← Win particle burst
+    ├── context/
+    │   └── GameContext.js        ← Global state + AsyncStorage
+    ├── navigation/
+    │   └── AppNavigator.js       ← React Navigation stack
+    ├── utils/
+    │   └── gameUtils.js          ← Shuffle, score, star rating
+    └── constants/
+        ├── gameData.js           ← Emojis, levels, difficulties
+        └── theme.js              ← Colors, fonts, spacing
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-### Other setup steps
+## 🎮 Game Features
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- **3 Difficulties:** Easy (4×3), Medium (4×4), Hard (5×6)
+- **6 Levels to Unlock** — progress through Rookie → Legend by earning points
+- **Score System** — base points + time bonus - move penalty × difficulty multiplier
+- **Star Rating** — 1–3 stars based on move efficiency
+- **Animated card flips** — spring physics via React Native Animated
+- **Confetti burst** on win
+- **Vibration feedback** on match
+- **Settings screen** — sound/vibration toggles, stats, progress reset
+- **Persistent storage** — progress saved via AsyncStorage
 
-## Learn more
+---
 
-To learn more about developing your project with Expo, look at the following resources:
+## 📦 Install Dependencies
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Run these inside your Expo project root:
 
-## Join the community
+```bash
+# Core Navigation
+npx expo install @react-navigation/native
+npx expo install @react-navigation/native-stack
+npx expo install react-native-screens
+npx expo install react-native-safe-area-context
 
-Join our community of developers creating universal apps.
+# Storage
+npx expo install @react-native-async-storage/async-storage
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+# Wind (already in your setup)
+npm install react-native-wind
+```
+
+Or install all at once:
+```bash
+npx expo install @react-navigation/native @react-navigation/native-stack react-native-screens react-native-safe-area-context @react-native-async-storage/async-storage && npm install react-native-wind
+```
+
+---
+
+## 🚀 How to Run
+
+1. Copy the `src/` folder and `App.js` into your Expo project root
+2. Install dependencies above
+3. Run: `npx expo start`
+
+---
+
+## 🎨 Design System
+
+- **Theme:** Deep cosmic purple dark mode
+- **Palette:** `#0F0A1E` bg · `#7C3AED` primary · `#F59E0B` accent
+- **Cards:** Spring-physics 3D flip animation
+- **Typography:** System bold with wide letter-spacing for a bold, game-feel aesthetic
+
+---
+
+## 🏆 Level Unlock Thresholds
+
+| Level | Name      | Points Required |
+|-------|-----------|----------------|
+| 1     | Rookie    | 0 (default)    |
+| 2     | Explorer  | 100            |
+| 3     | Hunter    | 300            |
+| 4     | Wizard    | 600            |
+| 5     | Champion  | 1,000          |
+| 6     | Legend    | 1,500          |

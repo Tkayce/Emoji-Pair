@@ -3,8 +3,8 @@
     "name": "Emoji-Pair",
     "slug": "Emoji-Pair",
     "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "orientation": "default",
+    "icon": "./assets/images/Emoji.png",
     "scheme": "emojipair",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -17,28 +17,30 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.teetech.emojipair.game"
     },
     "web": {
-      "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "output": "single",
+      "favicon": "./assets/images/Emoji.png"
     },
     "plugins": [
-      "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#000000",
           "android": {
-            "image": "./assets/images/splash-icon.png",
+            "image": "./assets/images/Emoji.png",
             "imageWidth": 76
           }
         }
       ]
     ],
-    "experiments": {
-      "typedRoutes": true,
-      "reactCompiler": true
-    }
+    "extra": {
+      "eas": {
+        "projectId": "9efe6efe-935f-474a-bf6d-765462586567"
+      }
+    },
+    "owner": "teetech"
   }
 }
